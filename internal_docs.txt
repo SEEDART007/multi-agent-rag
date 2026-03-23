@@ -1,0 +1,49 @@
+Title: Transformer Variants for Production
+
+We have used the following transformer variants in production deployments:
+
+1. EfficientFormer:
+
+Optimized for mobile inference.
+Deployed in multiple mobile and edge environments.
+Quantized using ONNX and optimized via TensorRT.
+Benchmarked with ~1.2 ms inference time on A72 CPUs.
+
+2. Longformer:
+
+Applied to long-context document summarization and legal document review.
+Token window increased to 8192 using sliding window attention.
+Integrated with chunk-based summarization pipelines.
+Attention weights visualized using in-house tools for explainability.
+
+3. Reformer:
+
+Evaluated for memory efficiency on embedded and low-resource devices.
+LSH attention resulted in ~60% memory reduction.
+Faced integration challenges with standard transformer architectures due to hash bucket collisions.
+Ongoing work on improving training stability and gradient clipping strategies.
+
+4. LLaMA2:
+
+Integrated with proprietary instruction-tuned layers.
+Combined with domain-specific knowledge graphs for enhanced reasoning.
+Used as the base model for conversational AI deployments.
+Prompting strategy adapted for multi-turn conversations with memory and RAG backend.
+
+5. DistilBERT:
+
+Used for lightweight classification and inference tasks.
+Reduced model size and latency while maintaining reasonable accuracy.
+Deployed in real-time systems requiring fast response.
+
+6. BERT (Fine-tuned):
+
+Fine-tuned for domain-specific tasks such as sentiment analysis and entity recognition.
+Used in backend pipelines for structured information extraction.
+Integrated with downstream analytics systems.
+
+7. GPT-based Models (via APIs / local deployment):
+
+Used for generative tasks such as summarization, Q&A, and conversational agents.
+Integrated with RAG pipelines for context-aware responses.
+Applied prompt engineering and temperature tuning for controlled outputs.
